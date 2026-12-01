@@ -1,117 +1,65 @@
-# Precision Gravimetry via Digital-Telemetry Reversible Compound Pendulum
+# Kraters
 
-An experimental physics and inertial telemetry system for high-precision determination of gravitational acceleration ($g$) using a digital reversible compound pendulum (Kater's pendulum) and Friedrich Bessel's asymmetric formulation.
+Kraters is an inertial telemetry rig and desktop analyzer for measuring local gravitational acceleration (`g`) with a reversible Kater's pendulum. An `MPU-6050` IMU and an optical break-beam gate wired to a NodeMCU ESP8266 stream oscillation data to a PyQt5 application, replacing manual stopwatches and multi-hour mass balancing.
 
----
+![Kraters apparatus elevation and signal schematic](docs/assets/swiss-plate.svg)
 
-## 📄 Formal Research Paper & Documentation
+![Physical bench setup](docs/figures/experimental_setup.png)
 
-The full academic research paper, complete mathematical derivations, experimental uncertainty budgets, and software post-mortem analyses are available in the [`docs/`](docs/) directory:
+## Why it is shaped this way
 
-* **Research Paper (Markdown):** [docs/RESEARCH_REPORT.md](docs/RESEARCH_REPORT.md)
-* **Formatted Document (Word):** [docs/Katers_Pendulum_Research_Report.docx](docs/Katers_Pendulum_Research_Report.docx) *(483 native Word `OMath` equations, 0 LaTeX leaks, publication styling)*
-* **Print-Ready PDF:** [docs/Katers_Pendulum_Research_Report.pdf](docs/Katers_Pendulum_Research_Report.pdf) *(A4 academic layout, vector equations)*
-* **System Specification & Theory:** [SYSTEM_EXPLANATION.md](SYSTEM_EXPLANATION.md) *(Firmware ISR, complementary filter, and signal acquisition architecture)*
-* **Interactive Physics Guide:** Open `index.html` (or run `open_guide.bat`) in any modern browser for interactive apparatus deconstruction and live kinematic simulations.
+Classic Kater's pendulum labs require sliding weights along the bar until both knife-edges (`K1` and `K2`) swing at the same period, timed by hand over dozens of oscillations. Kraters drops equal-period tuning by combining two sensor channels with Bessel's asymmetric solver:
 
----
+1. An `MPU-6050` mounted along the pendulum rod streams triaxial acceleration and angular velocity to an ESP8266 over I2C, while a bottom IR photogate catches center-crossing timestamps (`(t_enter + t_exit) / 2`) inside an edge interrupt.
+2. Turning the bar upside down onto Pivot 2 flips gravity along the sensor axes, so standard accelerometer auto-zeroing corrupts tilt readings. The firmware zeros only gyroscope bias (`mpu.calcOffsets(true, false)`) and leaves the host to detect whichever axis carries gravity on each trial.
+3. The desktop app pulls periods from linearly interpolated gyro zero-crossings (`ωz = 0`), integrates half-swing velocity (`θ0 = 1/2 ∫|ωz| dt`) for finite-amplitude Borda correction without mounting-tilt error, and solves unequal periods directly for `g`.
 
-## 🔬 Experimental Results Summary
+## Desktop analyzer and bench data
 
-Evaluating physical telemetry gathered across independent multi-trial laboratory sessions:
+The Python app guides a two-pivot run (`Setup -> Pivot 1 -> Pivot 2 -> Results`), plotting the live pendulum angle, angular velocity reversals, and exponential amplitude decay at 40 FPS via `pyqtgraph`.
 
-| Metric | Dataset 1 (Nominal Balanced Run) | Dataset 2 (Extended Decay Run) |
-| :--- | :--- | :--- |
-| **Pivot 1 Period ($T_{1,0}$)** | $1.69042 \pm 0.00090\text{ s}$ ($\text{SEM} = 0.128\text{ ms}$, $N_1 = 49$) | $1.68440 \pm 0.00160\text{ s}$ ($\text{SEM} = 0.257\text{ ms}$, $N_1 = 39$) |
-| **Pivot 2 Period ($T_{2,0}$)** | $1.77322 \pm 0.00144\text{ s}$ ($\text{SEM} = 0.200\text{ ms}$, $N_2 = 52$) | $1.77187 \pm 0.00706\text{ s}$ ($\text{SEM} = 0.689\text{ ms}$, $N_2 = 105$) |
-| **Knife-Edge Separation ($L$)** | $1.0000 \pm 0.0005\text{ m}$ | $1.0000 \pm 0.0005\text{ m}$ |
-| **Center-of-Mass Asymmetry ($h_1 - h_2$)** | $-0.1400 \pm 0.0014\text{ m}$ | $-0.1400 \pm 0.0014\text{ m}$ |
-| **Calculated Gravity ($g$)** | **$9.8079 \pm 0.0264\text{ m/s}^2$** | **$9.7045 \pm 0.0358\text{ m/s}^2$** |
-| **Discrepancy vs Standard $g_0$ ($9.80665\text{ m/s}^2$)** | **$+0.013\%$** (well within $\pm 0.27\%$ budget) | **$-1.04\%$** (demonstrating balance localization sensitivity) |
-| **Quality Factor ($Q$)** | Pivot 1: $681.1$, Pivot 2: $601.2$ | Pivot 1: $235.0$, Pivot 2: $569.0$ |
+![Live telemetry and waveform view](docs/assets/ui-telemetry.png)
 
----
+On a balanced bench run (`49` swings on Pivot 1, `52` on Pivot 2, `L = 1.0000 m`, center-of-mass asymmetry `h1 - h2 = -0.1400 m`), the solver measured `g = 9.80791 m/s²` (`0.0129%` against `9.80665 m/s²`) with quality factors `Q1 = 681.1` and `Q2 = 601.2`. All raw samples and session outputs save automatically to CSV and JSON for offline plotting.
 
-## 🛠️ System Overview & Innovations
+![Results comparison and decay fit](docs/assets/ui-results.png)
 
-Traditional Kater's pendulum experiments rely on visual optical coincidence methods or hand-triggered stopwatches, requiring hours of tedious physical weight adjustments to equalize periods ($T_1 = T_2$). This system modernizes the methodology:
+![Waveforms and Bessel error attenuation](docs/figures/fig4_phase_space_and_bessel_sensitivity.png)
 
-1. **Embedded MEMS Inertial Telemetry:** An onboard TDK InvenSense MPU-6050 6-DoF sensor samples angular velocity ($\omega_z$) and tri-axial acceleration at a nominal $100\text{ Hz}$ ($98.5\text{ Hz}$ effective rate).
-2. **Sub-Sample Zero-Crossing Interpolation:** Linear interpolation at velocity reversals eliminates human reaction latency and recovers cycle periods to sub-millisecond precision.
-3. **Bessel's Asymmetric Formulation:** Evaluates unequal periods ($T_1 \neq T_2$) directly via Bessel's exact equation, attenuating center-of-mass balance uncertainty by a factor of approximately $4\times$.
-4. **Half-Swing Gyro Velocity Integration:** Amplitude is evaluated via $\theta_0 = \frac{1}{2} \int |\omega_z| dt$, providing absolute invariance against accelerometer mounting tilt and inverted orientation gravity offsets.
-5. **Per-Cycle Analytic Borda Correction:** Automatically applies $T_0 \approx T_{\text{meas}}(1 - \theta_0^2/16)$ to eliminate finite-amplitude period elongation.
+## Repository layout
 
----
+`firmware/` contains the PlatformIO ESP8266 project (`src/main.cpp` and `include/config.h`). It configures `Wire` at `400 kHz`, attaches a `2 ms` debounced `CHANGE` interrupt (`irISR`) on `GPIO 14` (`D5`), and streams `100 Hz` comma-separated telemetry plus `# IR_MID:<sec>` event markers over USB serial (`115200` baud).
 
-## 📐 Hardware Architecture
+`python/` holds the PyQt5 interface (`main.py`, `widgets/`), threaded serial reader (`serial_reader.py`), zero-crossing and complementary filter processor (`data_processor.py`), Borda/Bessel/damping math (`pendulum_physics.py`), and logged CSV runs under `python/data/`.
 
-```
-        Pivot 1 (K1)                                    Pivot 2 (K2)
-         ▼                                               ▼
-         |===|=======================●===================|===|
-             [Heavy Bob]            CoM                 [Light Bob]
-             |------- h1 = 0.430m ---|------ h2 = 0.570m ----|
-             |------------------- L = 1.000m ----------------|
-```
+`scripts/` builds standalone plots and documents from recorded CSV runs (`generate_figures.py`, `generate_pdf.py`, `generate_docx.py`).
 
-| Sensor / Module | Connection Pin | Microcontroller (NodeMCU ESP8266) | Function |
+`docs/` stores the figures and formal lab writeups (`docs/RESEARCH_REPORT.md`, `docs/Katers_Pendulum_Research_Report.pdf`), and `SYSTEM_EXPLANATION.md` covers the signal processing equations in full. `index.html` (`open_guide.bat`) is an interactive browser walkthrough of the apparatus.
+
+## Hardware wiring
+
+Flashed for `nodemcuv2` (NodeMCU ESP8266) with `MPU6050_light`.
+
+| Sensor / Signal | Module Pin | ESP8266 Pin | Notes |
 | :--- | :--- | :--- | :--- |
-| **MPU-6050 IMU** | VCC / GND | 3V3 / GND | 3.3V Power & Ground |
-| **MPU-6050 IMU** | SDA | **D2** (GPIO 4) | I2C Data ($400\text{ kHz}$ Fast Mode) |
-| **MPU-6050 IMU** | SCL | **D1** (GPIO 5) | I2C Clock |
-| **IR Photogate** | DO / OUT | **D5** (GPIO 14) | Hardware Interrupt Edge Timestamp (`micros()`) |
+| MPU-6050 IMU | `VCC` / `GND` | `3V3` / `GND` | 3.3 V supply |
+| MPU-6050 IMU | `SDA` | `D2` (`GPIO 4`) | I2C data (`400 kHz`) |
+| MPU-6050 IMU | `SCL` | `D1` (`GPIO 5`) | I2C clock |
+| IR Photogate | `OUT` | `D5` (`GPIO 14`) | `INPUT_PULLUP`, `IRAM_ATTR` edge ISR |
 
----
+## Running it
 
-## 💻 Repository Structure
+To run the desktop UI on Windows, double-click `run.bat` (installs `python/requirements.txt` if missing) or run it directly:
 
-```
-physicsproject/
-├── docs/
-│   ├── RESEARCH_REPORT.md             # Complete academic research paper
-│   ├── Katers_Pendulum_Research_Report.docx  # Formatted Word paper (483 OMath equations)
-│   ├── Katers_Pendulum_Research_Report.pdf   # Academic PDF paper
-│   └── figures/                       # Publication-grade 300 DPI figures
-│       ├── fig1_waveforms.png
-│       ├── fig2_post_mortem_diagnostics.png
-│       ├── fig3_decay_fits.png
-│       └── fig4_phase_space_and_bessel_sensitivity.png
-├── firmware/
-│   ├── platformio.ini                 # ESP8266 PlatformIO config (115200 baud)
-│   ├── include/config.h               # Pin assignments & ISR sampling definitions
-│   └── src/main.cpp                   # Sensor acquisition & microsecond event stream
-├── python/
-│   ├── requirements.txt               # PyQt5, pyqtgraph, pyserial, numpy
-│   ├── main.py                        # Desktop application controller
-│   ├── data_processor.py              # Real-time zero-crossing & DSP engine
-│   ├── pendulum_physics.py            # Bessel formula, Borda correction, decay fit
-│   ├── serial_reader.py               # Background threaded serial reader
-│   ├── data_logger.py                 # Telemetry CSV & JSON session exporter
-│   ├── data/                          # Empirical laboratory CSV telemetry logs
-│   └── widgets/                       # Qt user interface widgets
-├── scripts/
-│   ├── generate_figures.py            # Generates 300 DPI publication plots from CSVs
-│   ├── generate_docx.py               # Compiles RESEARCH_REPORT.md into native Word docx
-│   └── generate_pdf.py                # Compiles publication-grade PDF via headless Edge
-├── SYSTEM_EXPLANATION.md              # In-depth system specification & DSP derivations
-├── index.html                         # Interactive physics & apparatus guide
-└── run.bat                            # One-click launch script
+```bash
+pip install -r python/requirements.txt
+cd python
+python main.py
 ```
 
----
+To build and upload the microcontroller firmware:
 
-## 🚀 Running the Application
-
-### Prerequisites
-* Windows 10 / 11
-* Python 3.10+ (with `PyQt5`, `pyqtgraph`, `numpy`, `pyserial`)
-
-### Quick Start
-1. Connect the ESP8266 microcontroller via USB.
-2. Double-click **`run.bat`** (or execute `py python/main.py`).
-3. Follow the 4-step wizard:
-   - **Step 1 — Setup:** Confirm knife-edge geometry ($L = 1.000\text{ m}$, $h_1 = 0.430\text{ m}$, $h_2 = 0.570\text{ m}$) and click **Connect**.
-   - **Step 2 — Pivot 1 Trial:** Suspend on Knife Edge 1, let hang motionless for auto-calibration, deflect $5^\circ\text{--}8^\circ$, and record 40–50 oscillations.
-   - **Step 3 — Pivot 2 Trial:** Invert pendulum to Knife Edge 2 and repeat.
-   - **Step 4 — Results:** View real-time Bessel-calculated $g$, finite-amplitude corrections, quality factor ($Q$), and export telemetry.
+```bash
+cd firmware
+pio run -t upload
+```

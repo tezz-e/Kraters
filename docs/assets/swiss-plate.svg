@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460">
+  <!-- Archival Matte Paper Ground -->
+  <rect width="1200" height="460" fill="#F4F2EC"/>
+
+  <!-- Exposed Swiss 4-Column Structural Grid (ref: Cosmos Swiss grid 01 / Müller-Brockmann) -->
+  <g stroke="#141413" stroke-opacity="0.12" stroke-width="0.75">
+    <line x1="40" y1="28" x2="40" y2="432"/>
+    <line x1="330" y1="28" x2="330" y2="432"/>
+    <line x1="440" y1="28" x2="440" y2="432"/>
+    <line x1="810" y1="28" x2="810" y2="432"/>
+    <line x1="1160" y1="28" x2="1160" y2="432"/>
+  </g>
+
+  <!-- Primary Top & Bottom Framing Rules -->
+  <line x1="40" y1="28" x2="1160" y2="28" stroke="#141413" stroke-width="2"/>
+  <line x1="40" y1="432" x2="1160" y2="432" stroke="#141413" stroke-width="1.5"/>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       COL 1 (X: 40 .. 440): SWISS TYPOGRAPHY & MEASUREMENT LEDGER
+       ═══════════════════════════════════════════════════════════════ -->
+  <g transform="translate(40, 28)">
+    <!-- Running Top Metadata Line -->
+    <text x="12" y="24" fill="#141413" font-size="9.5" font-weight="700" letter-spacing="1.4" font-family="ui-monospace, SFMono-Regular, &quot;JetBrains Mono&quot;, Consolas, monospace">01 · KATER PENDULUM</text>
+    <text x="388" y="24" fill="#6B6860" font-size="9.5" text-anchor="end" letter-spacing="0.8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">EXP. GRAVIMETRY</text>
+    <line x1="0" y1="36" x2="400" y2="36" stroke="#141413" stroke-opacity="0.25" stroke-width="0.75"/>
+
+    <!-- Monumental Flush-Left Swiss Headline -->
+    <text x="10" y="132" fill="#141413" font-size="84" font-weight="700" letter-spacing="-3.5" font-family="&quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif">Kraters</text>
+
+    <!-- Calm Descriptive Deck -->
+    <text x="12" y="168" fill="#3D3B36" font-size="14.5" font-weight="400" font-family="&quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif">Inertial telemetry and Bessel asymmetric</text>
+    <text x="12" y="189" fill="#3D3B36" font-size="14.5" font-weight="400" font-family="&quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif">period solving for local gravity.</text>
+
+    <!-- Open Swiss Tabular Ledger (Zero Boxes) -->
+    <g transform="translate(12, 232)" font-family="ui-monospace, SFMono-Regular, &quot;JetBrains Mono&quot;, Consolas, monospace">
+      <line x1="0" y1="0" x2="376" y2="0" stroke="#141413" stroke-width="1.2"/>
+
+      <text x="0" y="22" fill="#6B6860" font-size="9.5" letter-spacing="0.8">KNIFE-EDGE SPAN L</text>
+      <text x="376" y="22" fill="#141413" font-size="10.5" font-weight="600" text-anchor="end">1.0000 m</text>
+      <line x1="0" y1="32" x2="376" y2="32" stroke="#141413" stroke-opacity="0.16" stroke-width="0.75"/>
+
+      <text x="0" y="54" fill="#6B6860" font-size="9.5" letter-spacing="0.8">PIVOT PERIODS T1 / T2</text>
+      <text x="376" y="54" fill="#141413" font-size="10.5" font-weight="600" text-anchor="end">1.6904 s / 1.7732 s</text>
+      <line x1="0" y1="64" x2="376" y2="64" stroke="#141413" stroke-opacity="0.16" stroke-width="0.75"/>
+
+      <text x="0" y="86" fill="#6B6860" font-size="9.5" letter-spacing="0.8">QUALITY FACTOR Q</text>
+      <text x="376" y="86" fill="#141413" font-size="10.5" font-weight="600" text-anchor="end">681.1 / 601.2</text>
+      <line x1="0" y1="96" x2="376" y2="96" stroke="#141413" stroke-opacity="0.16" stroke-width="0.75"/>
+
+      <text x="0" y="118" fill="#6B6860" font-size="9.5" letter-spacing="0.8">MEASURED g</text>
+      <text x="376" y="118" fill="#D94B2B" font-size="11.5" font-weight="700" text-anchor="end">9.8079 ± 0.0264 m/s²</text>
+    </g>
+
+    <!-- Anchoring Geometric Braun/Swiss Vermilion Block (ref: typografie schweizer) -->
+    <rect x="0" y="382" width="128" height="22" fill="#D94B2B"/>
+    <text x="140" y="397" fill="#6B6860" font-size="9" letter-spacing="0.9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">ERROR VS STANDARD g₀: +0.013%</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       COL 2 (X: 440 .. 810): APPARATUS ELEVATION + BRAUN PROTRACTOR
+       ═══════════════════════════════════════════════════════════════ -->
+  <g transform="translate(440, 28)">
+    <text x="14" y="24" fill="#141413" font-size="9.5" font-weight="700" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">FIG. 1 · APPARATUS ELEVATION</text>
+    <text x="356" y="24" fill="#6B6860" font-size="9.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">h1 − h2 = −0.140 m</text>
+    <line x1="0" y1="36" x2="370" y2="36" stroke="#141413" stroke-opacity="0.25" stroke-width="0.75"/>
+
+    <!-- Centered Apparatus Coordinate System: Pivot K1 at (170, 96) -->
+    <line x1="170" y1="64" x2="170" y2="386" stroke="#141413" stroke-opacity="0.28" stroke-width="0.85" stroke-dasharray="4,3"/>
+
+    <!-- BRAUN TONARMWAAGE-STYLE RADIAL DEGREE PROTRACTOR ARC around Pivot (170, 96) -->
+    <g transform="translate(170, 96)">
+      <path d="M -45.3 213.2 A 218 218 0 0 0 45.3 213.2" fill="none" stroke="#141413" stroke-opacity="0.45" stroke-width="0.9"/>
+      <g stroke="#141413" stroke-width="0.9">
+        <line x1="-37.8" y1="214.7" x2="-39.9" y2="226.5"/>
+        <line x1="-19.0" y1="217.2" x2="-19.6" y2="224.2" stroke-opacity="0.55"/>
+        <line x1="0" y1="218" x2="0" y2="230"/>
+        <line x1="19.0" y1="217.2" x2="19.6" y2="224.2" stroke-opacity="0.55"/>
+        <line x1="37.8" y1="214.7" x2="39.9" y2="226.5"/>
+      </g>
+      <g fill="#5A5853" font-size="8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="middle">
+        <text x="-43" y="236">−10°</text>
+        <text x="0" y="239">0°</text>
+        <text x="43" y="236">+10°</text>
+      </g>
+    </g>
+
+    <!-- Dimension Rails Left (L, h1, h2) -->
+    <g stroke="#141413" stroke-opacity="0.60" stroke-width="0.85">
+      <line x1="34" y1="96" x2="34" y2="338"/>
+      <line x1="28" y1="96" x2="140" y2="96" stroke-dasharray="2,2"/>
+      <line x1="28" y1="338" x2="128" y2="338" stroke-dasharray="2,2"/>
+      <line x1="76" y1="96" x2="76" y2="338"/>
+      <line x1="70" y1="200" x2="142" y2="200" stroke-dasharray="2,2"/>
+      <line x1="30" y1="96" x2="38" y2="96"/><line x1="30" y1="338" x2="38" y2="338"/>
+      <line x1="72" y1="96" x2="80" y2="96"/><line x1="72" y1="200" x2="80" y2="200"/><line x1="72" y1="338" x2="80" y2="338"/>
+    </g>
+    <text x="24" y="220" fill="#141413" font-size="11.5" font-style="italic" text-anchor="end" font-family="Georgia, serif">L</text>
+    <text x="66" y="152" fill="#5A5853" font-size="9.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">h1</text>
+    <text x="66" y="272" fill="#5A5853" font-size="9.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">h2</text>
+
+    <!-- Suspension Anvil & Knife-Edge K1 -->
+    <line x1="132" y1="86" x2="208" y2="86" stroke="#141413" stroke-width="2"/>
+    <g stroke="#141413" stroke-opacity="0.35" stroke-width="0.8">
+      <line x1="136" y1="86" x2="142" y2="79"/><line x1="146" y1="86" x2="152" y2="79"/>
+      <line x1="156" y1="86" x2="162" y2="79"/><line x1="166" y1="86" x2="172" y2="79"/>
+      <line x1="176" y1="86" x2="182" y2="79"/><line x1="186" y1="86" x2="192" y2="79"/>
+      <line x1="196" y1="86" x2="202" y2="79"/>
+    </g>
+    <polygon points="163,86 177,86 170,96" fill="#F4F2EC" stroke="#141413" stroke-width="1.5"/>
+
+    <!-- Swinging Compound Rod Assembly (+7.5 deg left-swing around (170, 96), clearing K2/IR labels cleanly) -->
+    <g transform="rotate(7.5, 170, 96)">
+      <line x1="170" y1="96" x2="170" y2="314" stroke="#D94B2B" stroke-width="1" stroke-opacity="0.80"/>
+      <rect x="167" y="92" width="6" height="254" fill="#ECEAE2" stroke="#141413" stroke-width="1.5"/>
+      <rect x="154" y="114" width="32" height="28" fill="#F4F2EC" stroke="#141413" stroke-width="1.6"/>
+      <line x1="154" y1="128" x2="186" y2="128" stroke="#141413" stroke-opacity="0.35" stroke-width="0.9"/>
+      <circle cx="170" cy="200" r="6" fill="#F4F2EC" stroke="#141413" stroke-width="1.3"/>
+      <circle cx="170" cy="200" r="2.2" fill="#D94B2B"/>
+      <rect x="175" y="224" width="13" height="24" fill="#D94B2B" fill-opacity="0.16" stroke="#D94B2B" stroke-width="1.5"/>
+      <rect x="158" y="276" width="24" height="20" fill="#F4F2EC" stroke="#141413" stroke-width="1.5"/>
+      <polygon points="163,348 177,348 170,338" fill="#F4F2EC" stroke="#141413" stroke-width="1.4"/>
+      <rect x="168.5" y="348" width="3" height="18" fill="#141413"/>
+    </g>
+
+    <!-- Bottom Optical IR Break-Beam Modules centered symmetrically around equilibrium -->
+    <rect x="116" y="358" width="8" height="12" fill="#F4F2EC" stroke="#1C6EA4" stroke-width="1.4"/>
+    <rect x="216" y="358" width="8" height="12" fill="#F4F2EC" stroke="#1C6EA4" stroke-width="1.4"/>
+    <line x1="124" y1="364" x2="216" y2="364" stroke="#1C6EA4" stroke-width="1.3" stroke-dasharray="2.5,2"/>
+
+    <!-- Precision 45° Tektronix Leader Callouts -->
+    <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#141413">
+      <polyline points="175,90 198,72 246,72" fill="none" stroke="#141413" stroke-width="0.8"/>
+      <text x="252" y="75" font-weight="700">K1 PIVOT</text>
+
+      <polyline points="162,199 194,180 246,180" fill="none" stroke="#141413" stroke-width="0.8"/>
+      <text x="252" y="183" fill="#5A5853">CENTER OF MASS</text>
+
+      <polyline points="171,236 218,236 246,236" fill="none" stroke="#D94B2B" stroke-width="1"/>
+      <circle cx="171" cy="236" r="2" fill="#D94B2B"/>
+      <text x="252" y="234" fill="#D94B2B" font-weight="700">MPU-6050 IMU</text>
+      <text x="252" y="246" fill="#6B6860" font-size="8">ωz(t), ax, ay, az</text>
+
+      <polyline points="145,342 198,324 246,324" fill="none" stroke="#141413" stroke-width="0.8"/>
+      <text x="252" y="327">K2 PIVOT</text>
+
+      <polyline points="224,364 246,364" fill="none" stroke="#1C6EA4" stroke-width="0.9"/>
+      <text x="252" y="362" fill="#1C6EA4" font-weight="700">IR GATE</text>
+      <text x="252" y="373" fill="#6B6860" font-size="8">GPIO 14 ISR</text>
+    </g>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       COL 3 (X: 810 .. 1160): TEKTRONIX LOGIC & CRT WAVEFORM STRIP
+       ═══════════════════════════════════════════════════════════════ -->
+  <g transform="translate(810, 28)">
+    <text x="14" y="24" fill="#141413" font-size="9.5" font-weight="700" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">FIG. 2 · SIGNAL &amp; CRT TIMING</text>
+    <text x="336" y="24" fill="#6B6860" font-size="9.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">ESP8266 · SERIAL</text>
+    <line x1="0" y1="36" x2="350" y2="36" stroke="#141413" stroke-opacity="0.25" stroke-width="0.75"/>
+
+    <!-- TOP INSET: Sharp-Cornered Tektronix Fig. 3-19 Style Orthogonal Logic Block -->
+    <g transform="translate(18, 56)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
+      <rect x="0" y="0" width="314" height="148" fill="#F9F8F4" stroke="#141413" stroke-width="1.2"/>
+
+      <rect x="14" y="20" width="76" height="40" fill="#F4F2EC" stroke="#141413" stroke-width="1.4"/>
+      <text x="52" y="37" fill="#141413" font-size="9.5" font-weight="700" text-anchor="middle">MPU-6050</text>
+      <text x="52" y="51" fill="#6B6860" font-size="8" text-anchor="middle">6-DOF IMU</text>
+
+      <rect x="14" y="88" width="76" height="40" fill="#F4F2EC" stroke="#141413" stroke-width="1.4"/>
+      <text x="52" y="105" fill="#141413" font-size="9.5" font-weight="700" text-anchor="middle">IR GATE</text>
+      <text x="52" y="119" fill="#6B6860" font-size="8" text-anchor="middle">BREAK-BEAM</text>
+
+      <!-- Orthogonal Manhattan Routing Lines (90 deg bends + Tektronix solder dot) -->
+      <g fill="none" stroke="#141413" stroke-width="1.1">
+        <!-- SDA / SCL bus to MCU -->
+        <polyline points="90,34 114,34 114,54 134,54"/>
+        <polyline points="90,46 106,46 106,66 134,66"/>
+        <!-- D5 ISR edge trigger into MCU -->
+        <polyline points="90,108 114,108 114,96 134,96"/>
+        <!-- MCU out to Host -->
+        <line x1="218" y1="74" x2="254" y2="74"/>
+      </g>
+      <!-- Open Tektronix Arrowhead on output line -->
+      <polyline points="248,70 254,74 248,78" fill="none" stroke="#141413" stroke-width="1.2"/>
+
+      <!-- Pin annotations placed cleanly above signal lines (Tektronix style) -->
+      <text x="103" y="29" fill="#141413" font-size="7.5">D1</text>
+      <text x="95" y="42" fill="#141413" font-size="7.5">D2</text>
+      <text x="103" y="104" fill="#D94B2B" font-size="7.5" font-weight="700">D5</text>
+
+      <!-- Central NodeMCU ESP8266 IC Block -->
+      <rect x="134" y="24" width="84" height="100" fill="#FFFFFF" stroke="#141413" stroke-width="1.6"/>
+      <text x="176" y="42" fill="#141413" font-size="9" font-weight="700" text-anchor="middle">ESP8266</text>
+      <line x1="134" y1="48" x2="218" y2="48" stroke="#141413" stroke-opacity="0.25" stroke-width="0.75"/>
+      <!-- Edge-aligned pin labels inside IC block (Tektronix FF style) -->
+      <text x="139" y="58" fill="#141413" font-size="7.5">SCL</text>
+      <text x="139" y="70" fill="#141413" font-size="7.5">SDA</text>
+      <!-- Dynamic Edge Trigger symbol on ISR pin (step icon) -->
+      <polyline points="130,93 134,93 134,99 138,99" fill="none" stroke="#D94B2B" stroke-width="1.1"/>
+      <text x="142" y="99" fill="#D94B2B" font-size="7.5" font-weight="700">ISR</text>
+      <text x="213" y="77" fill="#141413" font-size="7.5" text-anchor="end">TX</text>
+      <text x="176" y="116" fill="#6B6860" font-size="7.5" text-anchor="middle">GYRO ZERO</text>
+
+      <!-- Host PyQt5 Label at Output Tip -->
+      <text x="260" y="70" fill="#141413" font-size="8.5" font-weight="700">PyQt5</text>
+      <text x="260" y="82" fill="#6B6860" font-size="8">DSP UI</text>
+    </g>
+
+    <!-- Caption centered right under Tektronix logic box (exact Fig. 3-19 placement) -->
+    <text x="175" y="220" fill="#141413" font-size="9.5" font-weight="700" text-anchor="middle" font-family="&quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif">Fig. 2a. Telemetry acquisition block diagram.</text>
+
+    <!-- BOTTOM INSET: Authentic Tektronix Oscilloscope CRT Graticule (ref: Are.na CRT scopes) -->
+    <g transform="translate(18, 240)">
+      <!-- Sharp Matte Phosphor CRT Bezel -->
+      <rect x="0" y="0" width="314" height="142" fill="#121614" stroke="#141413" stroke-width="1.5"/>
+
+      <!-- Fine CRT 8x4 Graticule & Center-Axis Calibration Ticks -->
+      <g stroke="#2B3D34" stroke-width="0.6">
+        <line x1="78.5" y1="0" x2="78.5" y2="142"/>
+        <line x1="157" y1="0" x2="157" y2="142"/>
+        <line x1="235.5" y1="0" x2="235.5" y2="142"/>
+        <line x1="0" y1="35.5" x2="314" y2="35.5"/>
+        <line x1="0" y1="71" x2="314" y2="71"/>
+        <line x1="0" y1="106.5" x2="314" y2="106.5"/>
+      </g>
+      <!-- Center Axis Fine Phosphor Sub-Ticks (Tektronix style) -->
+      <g stroke="#507A64" stroke-width="0.8">
+        <line x1="39" y1="68" x2="39" y2="74"/><line x1="78.5" y1="68" x2="78.5" y2="74"/>
+        <line x1="118" y1="68" x2="118" y2="74"/><line x1="157" y1="66" x2="157" y2="76"/>
+        <line x1="196" y1="68" x2="196" y2="74"/><line x1="235.5" y1="68" x2="235.5" y2="74"/>
+        <line x1="275" y1="68" x2="275" y2="74"/>
+        <line x1="154" y1="18" x2="160" y2="18"/><line x1="154" y1="35.5" x2="160" y2="35.5"/>
+        <line x1="154" y1="53" x2="160" y2="53"/><line x1="154" y1="89" x2="160" y2="89"/>
+        <line x1="154" y1="106.5" x2="160" y2="106.5"/><line x1="154" y1="124" x2="160" y2="124"/>
+      </g>
+
+      <!-- CH1 Trace: Gyro ωz(t) Phosphor Curve (zero crossings at 12, 74, 136, 198, 260) -->
+      <path d="M 12 71 C 29 14, 57 14, 74 71 C 91 126, 119 126, 136 71 C 153 18, 181 18, 198 71 C 215 122, 243 122, 260 71 C 275 26, 294 26, 306 71"
+            fill="none" stroke="#6EE7B7" stroke-width="1.6"/>
+      <!-- Zero-Crossing Markers -->
+      <circle cx="74" cy="71" r="2.8" fill="#D94B2B"/>
+      <circle cx="136" cy="71" r="2.8" fill="#D94B2B"/>
+      <circle cx="198" cy="71" r="2.8" fill="#D94B2B"/>
+      <circle cx="260" cy="71" r="2.8" fill="#D94B2B"/>
+
+      <!-- CH2 Trace: IR Midpoint Blips at Peak Velocity (x=43, 105, 167, 229) -->
+      <polyline points="0,126 39,126 39,108 47,108 47,126 101,126 101,108 109,108 109,126 163,126 163,108 171,108 171,126 225,126 225,108 233,108 233,126 314,126"
+                fill="none" stroke="#67C2E8" stroke-width="1.15"/>
+
+      <!-- CRT Readout Text (monoline vector scope style) -->
+      <text x="10" y="16" fill="#6EE7B7" font-size="8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">CH1 ωz(t) ZERO-CROSS</text>
+      <text x="304" y="16" fill="#67C2E8" font-size="8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">CH2 IR θ=0</text>
+    </g>
+
+    <text x="175" y="398" fill="#141413" font-size="9.5" font-weight="700" text-anchor="middle" font-family="&quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif">Fig. 2b. Quadrature gyro and optical gate timing.</text>
+  </g>
+</svg>
